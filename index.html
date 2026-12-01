@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>المساعد الذكي للأستاذ محمد اليونس | اليونسيون</title>
+<style>
+:root{--p1:#5b1363;--p2:#8b2696;--t1:#0d9488;--bg:#f5f2f8;--card:#ffffff;--txt:#1e1424;--mut:#63536e;--bdr:#e3d8ee}
+body.dark{--bg:#120c18;--card:#1d1326;--txt:#f5effa;--mut:#b5a4c4;--bdr:#332242}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:14px 12px 34px}
+.top{background:linear-gradient(135deg,var(--p1),var(--p2) 60%,var(--t1));color:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(91,19,99,.18)}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.brand{font-size:18px;font-weight:900;line-height:1.35}
+.sub{font-size:12px;opacity:.92;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.icon-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+select{width:100%;padding:9px 10px;border-radius:11px;border:1px solid var(--bdr);background:var(--card);color:var(--txt);font-size:13px;font-weight:700}
+.box{margin-top:12px;background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+.faq-box{margin-bottom:12px;border:1px solid var(--bdr);border-radius:14px;padding:10px;background:var(--bg)}
+.faq-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.faq-title{font-size:12px;font-weight:900;color:var(--p1)}
+body.dark .faq-title{color:#f0cef5}
+.faq-actions{display:flex;gap:6px;align-items:center}
+.faq-toggle{border:1px solid var(--bdr);background:var(--card);color:var(--txt);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer}
+.faq-list{display:flex;flex-wrap:wrap;gap:6px;max-height:142px;overflow-y:auto}
+.faq-btn{text-align:right;background:var(--card);color:var(--txt);border:1px solid var(--bdr);border-radius:10px;padding:6px 9px;font-size:11.5px;font-weight:700;cursor:pointer;line-height:1.35}
+.faq-btn:hover{border-color:var(--t1)}
+.quick-cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cmd-btn{border:1px solid var(--bdr);background:var(--bg);color:var(--txt);border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer}
+.cmd-btn:hover{border-color:var(--p2)}
+.msgs{max-height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-left:2px}
+.msg{max-width:89%;padding:11px 13px;border-radius:15px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-start;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-end;background:var(--bg);color:var(--txt);border:1px solid var(--bdr);border-bottom-left-radius:4px}
+.meta{font-size:10px;opacity:.72;margin-bottom:4px;font-weight:700}
+.msg-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.act-btn{padding:5px 10px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer;display:inline-block}
+.speak-btn{border:1px solid #d7c9eb;background:#f4effb;color:#5b1363}
+body.dark .speak-btn{background:#28193d;color:#f0cef5;border-color:#442c66}
+.rate-btn{border:1px solid var(--bdr);background:var(--card);color:var(--txt)}
+.copy-btn{border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e}
+body.dark .copy-btn{background:#112b29;color:#99f6e4;border-color:#1f5450}
+.more-btn{border:1px solid var(--t1);background:transparent;color:var(--t1)}
+.composer{display:flex;gap:8px;margin-top:10px;align-items:flex-end}
+textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;padding:11px 12px;border-radius:13px;border:1px solid var(--bdr);background:var(--card);color:var(--txt);font-size:14px;line-height:1.45}
+.send{background:linear-gradient(135deg,var(--p1),var(--t1));color:#fff;border:none;border-radius:13px;padding:0 18px;height:48px;font-size:14px;font-weight:800;cursor:pointer}
+.send:disabled{opacity:.55;cursor:not-allowed}
+.hint{font-size:11px;color:var(--mut);margin-top:8px;text-align:center}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1e1424;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="top-row">
+      <div>
+        <div class="brand">المساعد الذكي للأستاذ محمد اليونس</div>
+        <div class="sub">منظومة اليونسيون التعليمية — منهاج البكالوريا (اللغة الإنكليزية)</div>
+      </div>
+      <div class="btns">
+        <button type="button" class="icon-btn" id="themeBtn">الوضع الليلي</button>
+        <button type="button" class="icon-btn" id="clearBtn">مسح</button>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="trackSel">
+        <option value="الفرع العلمي">الفرع العلمي</option>
+        <option value="الفرع الأدبي">الفرع الأدبي</option>
+      </select>
+      <select id="unitSel">
+        <option value="الوحدة 1 — المهنة والنجاح">الوحدة 1 — المهنة والنجاح</option>
+        <option value="الوحدة 2 — التعليم والتعلم">الوحدة 2 — التعليم والتعلم</option>
+        <option value="الوحدة 5 — الصحة والغذاء">الوحدة 5 — الصحة والغذاء</option>
+        <option value="الوحدة 6 — التكنولوجيا والابتكار">الوحدة 6 — التكنولوجيا والابتكار</option>
+        <option value="الوحدة 9 — البيئة والطبيعة">الوحدة 9 — البيئة والطبيعة</option>
+        <option value="الوحدة 10 — الثقافة والتواصل">الوحدة 10 — الثقافة والتواصل</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="faq-box" id="faqBox">
+      <div class="faq-head">
+        <div class="faq-title" id="faqTitle">20 سؤالاً شائعاً — الوحدة 1 (المهنة والنجاح)</div>
+        <div class="faq-actions">
+          <button type="button" class="faq-toggle" id="faqToggleBtn">إخفاء</button>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+
+    <div class="msgs" id="msgs"></div>
+
+    <div class="quick-cmds">
+      <button type="button" class="cmd-btn" data-cmd="صحح الجملة الإنكليزية التالية: ">صحّح جملة</button>
+      <button type="button" class="cmd-btn" data-cmd="اشرح قاعدة: ">شرح قاعدة</button>
+      <button type="button" class="cmd-btn" data-cmd="ما معنى واشتقاق كلمة: ">معنى واشتقاق</button>
+      <button type="button" class="cmd-btn" data-cmd="أعطِ سؤالاً امتحانياً مباشراً مع الحل على: ">سؤال امتحاني</button>
+    </div>
+
+    <div class="composer">
+      <textarea id="inp" placeholder="اكتب سؤالك في اللغة الإنكليزية أو جملة لتصحيحها..."></textarea>
+      <button type="button" class="send" id="sendBtn">إرسال</button>
+    </div>
+    <div class="hint">يختص المساعد بمادة اللغة الإنكليزية ومنهاج البكالوريا — يمكنك الاستماع للردود ونسخها وحفظ المحادثة تلقائياً.</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var WORKER_URL = "https://chatt.alywnsm724.workers.dev/";
+var STORAGE_KEY = "alyounes_chat_state_v2";
+var WELCOME_MSG = "أهلاً بك! أنا المساعد الذكي التابع للأستاذ محمد اليونس. اسألني عن أي قاعدة، مفردة، نص، أو أرسل جملة لتصحيحها في مادة اللغة الإنكليزية للبكالوريا.";
+
+var msgsEl = document.getElementById("msgs");
+var inpEl = document.getElementById("inp");
+var sendBtn = document.getElementById("sendBtn");
+var clearBtn = document.getElementById("clearBtn");
+var themeBtn = document.getElementById("themeBtn");
+var trackSel = document.getElementById("trackSel");
+var unitSel = document.getElementById("unitSel");
+var toastEl = document.getElementById("toast");
+var faqBoxEl = document.getElementById("faqBox");
+var faqTitleEl = document.getElementById("faqTitle");
+var faqListEl = document.getElementById("faqList");
+var faqToggleBtn = document.getElementById("faqToggleBtn");
+
+var UNITS_FAQ = {
+  "الوحدة 1 — المهنة والنجاح": [
+    "1. ما معنى كلمة aptitude وكيف تستخدم في الوحدة الأولى مع مثال؟",
+    "2. ما الفرق بين career و profession و job في منهاج البكالوريا؟",
+    "3. ما معنى كلمة perseverance وما علاقتها بالنجاح في الوحدة الأولى؟",
+    "4. ما معنى كلمة redundant وكيف تأتي في أسئلة المفردات؟",
+    "5. ما الفرق بين employ و hire و recruit في سياق العمل؟",
+    "6. اشرح قاعدة المضارع التام البسيط مع since و for في الوحدة الأولى.",
+    "7. ما الفرق بين المضارع التام البسيط والمضارع التام المستمر مع مثالين؟",
+    "8. صحح الجملة: She has worked here since five years.",
+    "9. صحح الجملة: They have lived in Aleppo for 2018.",
+    "10. صحح الجملة: He didn't got the job because he lacked experience.",
+    "11. ما اشتقاقات كلمة succeed (اسم، صفة، ظرف) مع أمثلة؟",
+    "12. ما اشتقاقات كلمة qualify وكيف نختار الشكل الصحيح في الجملة؟",
+    "13. ما معنى الأفعال التركيبية take up و apply for و turn down؟",
+    "14. كيف نميّز بين صفات تنتهي بـ ed و صفات تنتهي بـ ing في الوحدة الأولى؟",
+    "15. صحح الجملة: The interview was very exhausted for the candidates.",
+    "16. ما الفكرة الرئيسة لنصوص الوحدة الأولى حول المهنة والنجاح؟",
+    "17. كيف أجيب عن أسئلة الفهم والاستيعاب لنص الوحدة الأولى بدقة؟",
+    "18. ما معنى كلمة ambition و determination وكيف نفرّق بينهما؟",
+    "19. صحح الجملة: By the time she arrived, the meeting has started.",
+    "20. أعطِ مثالين امتحانيين على مفردات الوحدة الأولى مع الحل المباشر."
+  ],
+  "الوحدة 2 — التعليم والتعلم": [
+    "1. ما الفرق بين education و learning و tuition في سياق التعليم؟",
+    "2. ما معنى كلمة curriculum وكيف تُستخدم في نصوص الوحدة الثانية؟",
+    "3. ما الفرق بين graduate from و graduate in مع مثالين واضحين؟",
+    "4. ما معنى كلمة literacy و illiteracy وكيف تأتيان في الأسئلة؟",
+    "5. ما الفرق بين scholarship و grant في الدراسة الجامعية؟",
+    "6. اشرح استخدام الماضي البسيط والماضي المستمر مع when و while.",
+    "7. ما الفرق بين used to و would للتعبير عن عادات الماضي مع مثالين؟",
+    "8. صحح الجملة: While I studied yesterday, the lights went out.",
+    "9. صحح الجملة: She used to living in a small village when she was young.",
+    "10. صحح الجملة: He passed all his exams because he has studied hard last week.",
+    "11. ما اشتقاقات كلمة educate (اسم، صفة، ظرف) مع أمثلة امتحانية؟",
+    "12. ما اشتقاقات كلمة achieve وكيف نحدد الفراغ المناسب في الجملة؟",
+    "13. ما معنى الأفعال التركيبية drop out of و catch up with و hand in؟",
+    "14. ما الفرق بين pass an exam و succeed in an exam مع التصحيح؟",
+    "15. صحح الجملة: Many students succeeded to get high marks this year.",
+    "16. ما الفكرة الرئيسة لنصوص الوحدة الثانية حول التعليم وأساليب التعلم؟",
+    "17. ما الفرق بين academic و vocational education في المنهاج؟",
+    "18. ما معنى كلمة discipline و motivation في سياق التفوق الدراسي؟",
+    "19. صحح الجملة: Neither the teacher nor the students was late for class.",
+    "20. أعطِ مثالين امتحانيين على قواعد ومفردات الوحدة الثانية مع الحل."
+  ],
+  "الوحدة 5 — الصحة والغذاء": [
+    "1. ما الفرق بين disease و illness و sickness في اللغة الإنكليزية؟",
+    "2. ما معنى كلمة nutrition و malnutrition وكيف تُستخدمان في الوحدة الخامسة؟",
+    "3. ما الفرق بين cure و treat و heal مع أمثلة واضحة؟",
+    "4. ما معنى كلمة obese و obesity وما علاقتهما بالنظام الغذائي؟",
+    "5. ما الفرق بين prescription و recipe في المفردات؟",
+    "6. اشرح قاعدة المبني للمجهول (Passive Voice) في الأزمنة الأساسية للبكالوريا.",
+    "7. متى نستخدم الأفعال الناقصة must و should و have to في النصائح الطبية؟",
+    "8. صحح الجملة: Healthy food should eat every day to stay fit.",
+    "9. صحح الجملة: The patient was examined from the doctor yesterday.",
+    "10. صحح الجملة: You mustn't to eat too much fast food.",
+    "11. ما اشتقاقات كلمة prevent (اسم، صفة) وكيف نستخدمها في جملة؟",
+    "12. ما اشتقاقات كلمة digest وكيف نختار الصيغة الصحيحة في الفراغ؟",
+    "13. ما معنى الأفعال التركيبية cut down on و give up و recover from؟",
+    "14. ما الفرق بين a few و a little و many و much مع الأسماء المعدودة وغير المعدودة؟",
+    "15. صحح الجملة: Drinking too many water during meals is not recommended.",
+    "16. ما الفكرة الرئيسة لنصوص الوحدة الخامسة حول الغذاء المتوازن والصحة؟",
+    "17. ما معنى كلمة immune system و balanced diet في سياق الوحدة؟",
+    "18. ما الفرق بين symptom و diagnosis في النصوص الطبية؟",
+    "19. صحح الجملة: A new hospital is building in our city now.",
+    "20. أعطِ مثالين امتحانيين على المبني للمجهول ومفردات الوحدة الخامسة مع الحل."
+  ],
+  "الوحدة 6 — التكنولوجيا والابتكار": [
+    "1. ما الفرق بين invent و discover مع مثالين يوضحان المعنى؟",
+    "2. ما معنى كلمة innovation و breakthrough في الوحدة السادسة؟",
+    "3. ما الفرق بين device و equipment و appliance؟",
+    "4. ما معنى كلمة artificial intelligence وتطبيقاتها في نصوص الوحدة؟",
+    "5. ما الفرق بين digital و electronic في الاستخدام؟",
+    "6. اشرح الجمل الشرطية (If Clauses: Type 0, 1, 2) مع مثال لكل حالة.",
+    "7. اشرح الحالة الشرطية الثالثة (Type 3) ومتى نستخدمها في البكالوريا.",
+    "8. صحح الجملة: If she will study hard, she will pass the test.",
+    "9. صحح الجملة: If I had known about the problem, I would help you.",
+    "10. صحح الجملة: Unless he doesn't hurry, he will miss the bus.",
+    "11. ما اشتقاقات كلمة innovate (اسم، صفة، فعل) مع أمثلة؟",
+    "12. ما اشتقاقات كلمة connect وكيف نميّز بين الاسم والصفة في الجملة؟",
+    "13. ما معنى الأفعال التركيبية log in و back up و set up و break down؟",
+    "14. ما الفرق بين efficient و effective في وصف التكنولوجيا؟",
+    "15. صحح الجملة: This new software is much more faster than the old one.",
+    "16. ما الفكرة الرئيسة لنصوص الوحدة السادسة حول أثر التكنولوجيا في حياتنا؟",
+    "17. ما معنى كلمة cybersecurity و privacy في سياق الإنترنت؟",
+    "18. كيف نستخدم unless كبديل لـ if not مع مثال تحويلي واضح؟",
+    "19. صحح الجملة: If I was you, I would upgrade the system immediately.",
+    "20. أعطِ مثالين امتحانيين على الجمل الشرطية ومفردات الوحدة السادسة مع الحل."
+  ],
+  "الوحدة 9 — البيئة والطبيعة": [
+    "1. ما الفرق بين weather و climate في نصوص الوحدة التاسعة؟",
+    "2. ما معنى كلمة deforestation و desertification وأثرهما على البيئة؟",
+    "3. ما الفرق بين renewable و non-renewable energy مع أمثلة؟",
+    "4. ما معنى كلمة extinction و endangered species في الوحدة التاسعة؟",
+    "5. ما الفرق بين pollute و contaminate في سياق البيئة؟",
+    "6. اشرح قاعدة الكلام المنقول (Reported Speech) للخبر والسؤال في البكالوريا.",
+    "7. كيف تتغير الأزمنة والضمائر وظروف الزمان عند التحويل إلى الكلام المنقول؟",
+    "8. صحح الجملة: He said that he is tired yesterday.",
+    "9. صحح الجملة: She asked me where did I live.",
+    "10. صحح الجملة: The teacher told to us to protect the environment.",
+    "11. ما اشتقاقات كلمة pollute (فعل، اسم، صفة) مع أمثلة؟",
+    "12. ما اشتقاقات كلمة sustain (صفة، اسم، ظرف) في سياق التنمية المستدامة؟",
+    "13. ما معنى الأفعال التركيبية cut down و die out و run out of؟",
+    "14. ما الفرق بين global warming و greenhouse effect في المنهاج؟",
+    "15. صحح الجملة: Plastic waste takes hundreds of years for decompose.",
+    "16. ما الفكرة الرئيسة لنصوص الوحدة التاسعة حول حماية الطبيعة والبيئة؟",
+    "17. ما معنى كلمة recycle و conservation في سياق الحفاظ على الموارد؟",
+    "18. كيف نحوّل جملة أمر أو نصيحة إلى كلام منقول باستخدام advised أو told؟",
+    "19. صحح الجملة: They asked if will it rain tomorrow.",
+    "20. أعطِ مثالين امتحانيين على الكلام المنقول ومفردات الوحدة التاسعة مع الحل."
+  ],
+  "الوحدة 10 — الثقافة والتواصل": [
+    "1. ما الفرق بين culture و civilization و heritage في الوحدة العاشرة؟",
+    "2. ما معنى كلمة custom و tradition وكيف نفرّق بينهما في الجملة؟",
+    "3. ما الفرق بين communicate و contact في الاستخدام؟",
+    "4. ما معنى كلمة diversity و tolerance في سياق التواصل الثقافي؟",
+    "5. ما الفرق بين native language و foreign language و mother tongue؟",
+    "6. اشرح ضمائر الوصل (who, which, that, whose, where, when) في البكالوريا.",
+    "7. ما الفرق بين عبارات الوصل المعرّفة وغير المعرّفة (Defining & Non-defining)؟",
+    "8. صحح الجملة: The man which lives next door is an English teacher.",
+    "9. صحح الجملة: Aleppo, that is a historic city, is famous for its citadel.",
+    "10. صحح الجملة: That is the student who his father works at the university.",
+    "11. ما اشتقاقات كلمة communicate (اسم، صفة، فعل) مع أمثلة؟",
+    "12. ما اشتقاقات كلمة vary (فعل، اسم، صفة) وكيف نختار الصيغة الصحيحة؟",
+    "13. ما معنى الأفعال التركيبية get across و bring up و look forward to؟",
+    "14. ما الفرق بين gesture و body language في التواصل غير اللفظي؟",
+    "15. صحح الجملة: I look forward to meet you at the cultural festival.",
+    "16. ما الفكرة الرئيسة لنصوص الوحدة العاشرة حول التنوع الثقافي والتواصل؟",
+    "17. ما معنى كلمة etiquette و hospitality في سياق العادات الاجتماعية؟",
+    "18. متى يمكن حذف ضمير الوصل (who / which / that) في الجملة؟",
+    "19. صحح الجملة: The book whom I borrowed yesterday is very useful.",
+    "20. أعطِ مثالين امتحانيين على ضمائر الوصل ومفردات الوحدة العاشرة مع الحل."
+  ]
+};
+
+var historyList = [];
+var renderedMsgs = [];
+var activeUtterance = null;
+var activeSpeakBtn = null;
+var slowSpeech = false;
+
+function notify(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(notify._t);
+  notify._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+}
+
+function saveState(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      dark: document.body.classList.contains("dark"),
+      track: trackSel.value,
+      unit: unitSel.value,
+      slowSpeech: slowSpeech,
+      historyList: historyList.slice(-10),
+      renderedMsgs: renderedMsgs.slice(-20)
+    }));
+  } catch(e){}
+}
+
+function copyText(text){
+  if(!text) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      notify("تم نسخ الجواب");
+    }).catch(function(){
+      fallbackCopy(text);
+    });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text){
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    notify("تم نسخ الجواب");
+  } catch(e){
+    notify("تعذر النسخ");
+  }
+}
+
+function stopSpeech(){
+  try {
+    if(window.speechSynthesis){
+      window.speechSynthesis.cancel();
+    }
+  } catch(e){}
+  if(activeSpeakBtn){
+    activeSpeakBtn.textContent = "استماع للجواب";
+    activeSpeakBtn = null;
+  }
+  activeUtterance = null;
+}
+
+function splitSpeechChunks(text){
+  var clean = (text || "").replace(/[*#`_~]+/g, " ").replace(/\s+/g, " ").trim();
+  if(!clean) return [];
+  var parts = clean.match(/([A-Za-z0-9'’.-]+(?:\s+[A-Za-z0-9'’.-]+)*)|([^A-Za-z0-9'’.-]+)/g) || [];
+  var chunks = [];
+  for(var i = 0; i < parts.length; i++){
+    var seg = parts[i].trim();
+    if(!seg) continue;
+    var isEng = /^[A-Za-z0-9'’.\-\s]+$/.test(seg) && /[A-Za-z]/.test(seg);
+    chunks.push({ text: seg, lang: isEng ? "en-US" : "ar" });
+  }
+  return chunks;
+}
+
+function speakText(text, btn){
+  if(!("speechSynthesis" in window)){
+    notify("المتصفح أو التطبيق لا يدعم القراءة الصوتية");
+    return;
+  }
+  if(activeSpeakBtn === btn){
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+
+  var chunks = splitSpeechChunks(text);
+  if(!chunks.length) return;
+
+  var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+  activeSpeakBtn = btn;
+  btn.textContent = "إيقاف الصوت";
+
+  var idx = 0;
+  function playNext(){
+    if(idx >= chunks.length || activeSpeakBtn !== btn){
+      if(activeSpeakBtn === btn){
+        btn.textContent = "استماع للجواب";
+        activeSpeakBtn = null;
+      }
+      activeUtterance = null;
+      return;
+    }
+
+    var item = chunks[idx++];
+    var utter = new SpeechSynthesisUtterance(item.text);
+    utter.lang = item.lang;
+    var baseRate = item.lang === "en-US" ? 0.95 : 1.02;
+    utter.rate = slowSpeech ? Math.max(0.65, baseRate * 0.78) : baseRate;
+
+    if(voices && voices.length){
+      var matched = null;
+      for(var v = 0; v < voices.length; v++){
+        var vLang = (voices[v].lang || "").toLowerCase();
+        if(item.lang === "en-US" && vLang.indexOf("en") === 0){
+          matched = voices[v];
+          break;
+        }
+        if(item.lang === "ar" && vLang.indexOf("ar") === 0){
+          matched = voices[v];
+          break;
+        }
+      }
+      if(matched) utter.voice = matched;
+    }
+
+    utter.onend = playNext;
+    utter.onerror = playNext;
+    activeUtterance = utter;
+    window.speechSynthesis.speak(utter);
+  }
+
+  playNext();
+}
+
+if("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function"){
+  window.speechSynthesis.addEventListener("voiceschanged", function(){
+    window.speechSynthesis.getVoices();
+  });
+}
+
+function renderUnitFaq(){
+  var selectedUnit = unitSel.value;
+  var questions = UNITS_FAQ[selectedUnit] || UNITS_FAQ["الوحدة 1 — المهنة والنجاح"];
+  faqTitleEl.textContent = "20 سؤالاً شائعاً — " + selectedUnit;
+  faqBoxEl.style.display = "block";
+  faqListEl.innerHTML = "";
+
+  for(var i = 0; i < questions.length; i++){
+    (function(qText){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "faq-btn";
+      btn.textContent = qText;
+      btn.addEventListener("click", function(){
+        sendQuestion(qText);
+      });
+      faqListEl.appendChild(btn);
+    })(questions[i]);
+  }
+}
+
+faqToggleBtn.addEventListener("click", function(){
+  var hidden = faqListEl.style.display === "none";
+  faqListEl.style.display = hidden ? "flex" : "none";
+  faqToggleBtn.textContent = hidden ? "إخفاء" : "إظهار";
+});
+
+function pushMsg(side, text, opts, skipSave){
+  opts = opts || {};
+  var div = document.createElement("div");
+  div.className = "msg " + side;
+
+  var meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent = side === "user" ? "أنت" : "مساعد الأستاذ محمد اليونس";
+  div.appendChild(meta);
+
+  var bodySpan = document.createElement("div");
+  bodySpan.textContent = text;
+  div.appendChild(bodySpan);
+
+  if(side === "bot"){
+    var actions = document.createElement("div");
+    actions.className = "msg-actions";
+
+    var speakBtn = document.createElement("button");
+    speakBtn.type = "button";
+    speakBtn.className = "act-btn speak-btn";
+    speakBtn.textContent = "استماع للجواب";
+    speakBtn.addEventListener("click", function(){
+      speakText(text, speakBtn);
+    });
+    actions.appendChild(speakBtn);
+
+    var rateBtn = document.createElement("button");
+    rateBtn.type = "button";
+    rateBtn.className = "act-btn rate-btn";
+    rateBtn.textContent = slowSpeech ? "السرعة: بطيئة" : "السرعة: عادية";
+    rateBtn.addEventListener("click", function(){
+      slowSpeech = !slowSpeech;
+      var allRateBtns = document.querySelectorAll(".rate-btn");
+      for(var r = 0; r < allRateBtns.length; r++){
+        allRateBtns[r].textContent = slowSpeech ? "السرعة: بطيئة" : "السرعة: عادية";
+      }
+      saveState();
+      notify(slowSpeech ? "تم ضبط القراءة على السرعة البطيئة" : "تم ضبط القراءة على السرعة العادية");
+    });
+    actions.appendChild(rateBtn);
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "act-btn copy-btn";
+    copyBtn.textContent = "نسخ";
+    copyBtn.addEventListener("click", function(){
+      copyText(text);
+    });
+    actions.appendChild(copyBtn);
+
+    if(!opts.hideMore && opts.sourcePrompt){
+      var moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "act-btn more-btn";
+      moreBtn.textContent = "اشرح لي أكثر بالذكاء الاصطناعي";
+      moreBtn.addEventListener("click", function(){
+        sendQuestion("قدّم شرحاً إضافياً أوضح ومثالاً إضافياً على: " + opts.sourcePrompt, { hideMore: true });
+      });
+      actions.appendChild(moreBtn);
+    }
+
+    div.appendChild(actions);
+  }
+
+  msgsEl.appendChild(div);
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+
+  if(!skipSave){
+    renderedMsgs.push({
+      side: side,
+      text: text,
+      hideMore: !!opts.hideMore,
+      sourcePrompt: opts.sourcePrompt || ""
+    });
+    if(renderedMsgs.length > 20) renderedMsgs = renderedMsgs.slice(-20);
+    saveState();
+  }
+}
+
+async function sendQuestion(promptText, opts){
+  opts = opts || {};
+  var q = (promptText || "").trim();
+  if(!q) return;
+
+  stopSpeech();
+  pushMsg("user", q, {});
+  historyList.push({ role: "user", content: q });
+  if(historyList.length > 10) historyList = historyList.slice(-10);
+  saveState();
+
+  sendBtn.disabled = true;
+  var loadingDiv = document.createElement("div");
+  loadingDiv.className = "msg bot";
+  loadingDiv.textContent = "جاري تحضير الإجابة...";
+  msgsEl.appendChild(loadingDiv);
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+
+  try {
+    var res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: historyList,
+        track: trackSel.value,
+        unit: unitSel.value
+      })
+    });
+    var data = await res.json();
+    loadingDiv.remove();
+    var reply = (data && data.reply) ? data.reply : "لم يصل رد واضح، حاول مرة أخرى.";
+    historyList.push({ role: "assistant", content: reply });
+    if(historyList.length > 10) historyList = historyList.slice(-10);
+    pushMsg("bot", reply, { hideMore: opts.hideMore, sourcePrompt: q });
+  } catch(err){
+    loadingDiv.remove();
+    pushMsg("bot", "تعذر الاتصال بالخادم حالياً، تحقق من الإنترنت وأعد المحاولة.", { hideMore: true });
+  } finally {
+    sendBtn.disabled = false;
+  }
+}
+
+var cmdBtns = document.querySelectorAll(".cmd-btn");
+for(var c = 0; c < cmdBtns.length; c++){
+  cmdBtns[c].addEventListener("click", function(){
+    var prefix = this.getAttribute("data-cmd") || "";
+    var cur = inpEl.value.trim();
+    inpEl.value = cur ? (prefix + cur) : prefix;
+    inpEl.focus();
+  });
+}
+
+sendBtn.addEventListener("click", function(){
+  var val = inpEl.value.trim();
+  if(!val) return;
+  inpEl.value = "";
+  sendQuestion(val);
+});
+
+inpEl.addEventListener("keydown", function(e){
+  if(e.key === "Enter" && !e.shiftKey){
+    e.preventDefault();
+    sendBtn.click();
+  }
+});
+
+clearBtn.addEventListener("click", function(){
+  stopSpeech();
+  historyList = [];
+  renderedMsgs = [];
+  msgsEl.innerHTML = "";
+  pushMsg("bot", WELCOME_MSG, { hideMore: true });
+});
+
+themeBtn.addEventListener("click", function(){
+  document.body.classList.toggle("dark");
+  themeBtn.textContent = document.body.classList.contains("dark") ? "الوضع النهاري" : "الوضع الليلي";
+  saveState();
+});
+
+trackSel.addEventListener("change", saveState);
+unitSel.addEventListener("change", function(){
+  renderUnitFaq();
+  saveState();
+});
+
+function restoreState(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    var st = JSON.parse(raw);
+    if(st.dark){
+      document.body.classList.add("dark");
+      themeBtn.textContent = "الوضع النهاري";
+    }
+    if(st.track) trackSel.value = st.track;
+    if(st.unit) unitSel.value = st.unit;
+    if(typeof st.slowSpeech === "boolean") slowSpeech = st.slowSpeech;
+    if(Array.isArray(st.historyList)) historyList = st.historyList;
+    if(Array.isArray(st.renderedMsgs) && st.renderedMsgs.length > 0){
+      renderedMsgs = st.renderedMsgs;
+      for(var i = 0; i < renderedMsgs.length; i++){
+        var m = renderedMsgs[i];
+        pushMsg(m.side, m.text, { hideMore: m.hideMore, sourcePrompt: m.sourcePrompt }, true);
+      }
+      return true;
+    }
+  } catch(e){}
+  return false;
+}
+
+if(!restoreState()){
+  pushMsg("bot", WELCOME_MSG, { hideMore: true });
+}
+renderUnitFaq();
+</script>
+</body>
+</html>
